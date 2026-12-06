@@ -1,0 +1,12 @@
+{
+  "info": {"name":"JWT Auth Machine Test","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[{"key":"baseUrl","value":"http://localhost:8080"},{"key":"token","value":""}],
+  "item":[
+    {"name":"Register Standard User","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/api/auth/register","body":{"mode":"raw","raw":"{\"username\":\"alexmishra\",\"email\":\"alex_mishra@example.com\",\"password\":\"Strong@123\",\"userType\":\"Standard User\"}"}}},
+    {"name":"Login","event":[{"listen":"test","script":{"exec":["if (pm.response.code === 200) pm.collectionVariables.set('token', pm.response.json().token);"]}}],"request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/api/auth/login","body":{"mode":"raw","raw":"{\"username\":\"alexmishra\",\"password\":\"Strong@123\"}"}}},
+    {"name":"Dashboard","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/dashboard"}},
+    {"name":"Settings (Administrator only)","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/settings"}},
+    {"name":"Create Product","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/api/products","body":{"mode":"raw","raw":"{\"name\":\"Laptop\",\"description\":\"Business laptop\",\"price\":799.99}"}}},
+    {"name":"Logout","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/auth/logout"}}
+  ]
+}
